@@ -1,0 +1,553 @@
+/* XMU 下载器 - 内嵌样式 */
+
+#xmu-downloader-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  max-width: 400px;
+  min-width: 320px;
+  max-height: 600px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(450px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+#xmu-downloader-panel.minimized {
+  max-height: 60px;
+}
+
+#xmu-downloader-header {
+  background: linear-gradient(135deg, #496aff 0%, #5187ef 100%);
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  user-select: none;
+}
+
+#xmu-downloader-title {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#xmu-downloader-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#xmu-downloader-controls button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-size: 16px;
+}
+
+#xmu-downloader-controls button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#xmu-downloader-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#xmu-downloader-panel.minimized #xmu-downloader-content {
+  display: none;
+}
+
+#xmu-downloader-status {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f0f4ff;
+  border-radius: 8px;
+  color: #4a5568;
+  font-size: 14px;
+  text-align: center;
+}
+
+#xmu-downloader-status.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+#xmu-downloader-status.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.xmu-file-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.xmu-file-item:hover {
+  background: #e9ecef;
+  transform: translateX(-2px);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.xmu-file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.xmu-file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.xmu-file-id {
+  font-size: 12px;
+  color: #718096;
+}
+
+.xmu-download-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.xmu-download-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+.xmu-download-btn:active {
+  transform: translateY(0);
+}
+
+.xmu-download-btn:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.xmu-download-all-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(72, 187, 120, 0.3);
+}
+
+.xmu-download-all-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(72, 187, 120, 0.4);
+}
+
+.xmu-download-all-btn:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.xmu-empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: #718096;
+}
+
+.xmu-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.xmu-empty-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 滚动条样式 */
+#xmu-downloader-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#xmu-downloader-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#xmu-downloader-content::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+#xmu-downloader-content::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* 加载动画 */
+.xmu-loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== 新增样式：工具栏 ========== */
+#xmu-downloader-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.xmu-toolbar-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  color: #4a5568;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.xmu-toolbar-btn:hover {
+  border-color: #cbd5e0;
+  background: #f7fafc;
+}
+
+.xmu-toolbar-btn.active {
+  border-color: #496aff;
+  background: #496aff;
+  color: white;
+}
+
+.xmu-toolbar-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #e2e8f0;
+  border-color: #cbd5e0;
+  color: #a0aec0;
+}
+
+/* ========== 课程树形结构 ========== */
+.xmu-course-tree {
+  font-size: 14px;
+}
+
+.xmu-module {
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.xmu-module-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.xmu-module-header:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #653b8b 100%);
+}
+
+.xmu-module-checkbox {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.xmu-module-toggle {
+  font-size: 12px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.xmu-module-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.xmu-module-content {
+  background: #f8f9fa;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  max-height: none;
+}
+
+.xmu-module-content.collapsed {
+  max-height: 0;
+  padding: 0;
+}
+
+/* 活动样式 */
+.xmu-activity {
+  margin: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+  overflow: hidden;
+}
+
+.xmu-activity-header {
+  background: #edf2f7;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.xmu-activity-header:hover {
+  background: #e2e8f0;
+}
+
+.xmu-activity-checkbox {
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+}
+
+.xmu-activity-toggle {
+  font-size: 11px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.xmu-activity-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 13px;
+  color: #2d3748;
+}
+
+.xmu-activity-content {
+  padding: 8px;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  max-height: none;
+}
+
+.xmu-activity-content.collapsed {
+  max-height: 0;
+  padding: 0;
+}
+
+/* 树形文件项 */
+.xmu-file-item-tree {
+  padding: 8px 12px;
+  margin: 4px 0;
+  background: #f8f9fa;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.xmu-file-item-tree:hover {
+  background: #e9ecef;
+  transform: translateX(2px);
+}
+
+.xmu-file-checkbox {
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+.xmu-file-item-tree .xmu-file-name {
+  flex: 1;
+  font-size: 13px;
+  color: #4a5568;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* 批量操作按钮 */
+.xmu-batch-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.xmu-select-all-btn,
+.xmu-deselect-all-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  background: white;
+  color: #4a5568;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.xmu-select-all-btn:hover {
+  background: #48bb78;
+  color: white;
+  border-color: #48bb78;
+}
+
+.xmu-deselect-all-btn:hover {
+  background: #f56565;
+  color: white;
+  border-color: #f56565;
+}
+
+.xmu-download-selected-btn {
+  flex: 2;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(72, 187, 120, 0.3);
+}
+
+.xmu-download-selected-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(72, 187, 120, 0.4);
+}
+
+.xmu-download-selected-btn:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 加载状态 */
+.xmu-loading {
+  text-align: center;
+  padding: 32px 16px;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* 错误状态 */
+.xmu-error-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: #718096;
+}
+
+.xmu-error-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.xmu-error-text {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #e53e3e;
+}
+
+.xmu-retry-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.xmu-retry-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* 面板大小调整 */
+#xmu-downloader-panel {
+  max-width: 500px;
+  max-height: 700px;
+}
+

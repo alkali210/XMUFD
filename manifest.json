@@ -1,0 +1,32 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon128.png",
+         "16": "icons/icon16.png",
+         "48": "icons/icon48.png"
+      }
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "css": [ "styles.css" ],
+      "js": [ "content.js" ],
+      "matches": [ "https://lnt.xmu.edu.cn/*" ],
+      "run_at": "document_start"
+   } ],
+   "description": "在网页内直接显示下载按钮",
+   "host_permissions": [ "https://lnt.xmu.edu.cn/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlUl0XTlyW5PfT+qRVdoDuP6enJq+UgYZWojpoo06tYAqJdswmQWq5155nb+YkmIKbzcLg/4P4iS549EQw1TCd0BE0Pftxp2yVSPm+3IPpOSjZx5gu1wymrTnlZVQURj32swmrcGYgcqUhQ17daZog4l2/WSfZwE7z8z3c2KOj/BGSP2HaCmSQYYL9lR5c9gAhX4U7XfBJjk41PjxY0qJ44wGkaiJtxdC8PTfcruDF7KEVvafCRKwXsxC3lsCgNQCJucmpoGoH8mEaQI5pIQrNLIU6bx2YGwYhI0WugdgHKOqTwOwtsPOIDAV34lu9Hd4vnCuw9fYdwnvUl5sVedt/QIDAQAB",
+   "manifest_version": 3,
+   "name": "XMUFD Inline",
+   "permissions": [ "downloads" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.0.0"
+}
